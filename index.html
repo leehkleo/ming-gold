@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="description" content="明金誌 MING GOLD｜香港最高回收金價比較、商場信用卡買金優惠實算、即買即賣試算與婚嫁金飾計算器。">
+<meta name="description" content="明金誌 MING GOLD｜香港金價實收比較、全港最高回收價、商場信用卡買金優惠回贈、即蝕試算與婚嫁計算器。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect width='120' height='120' fill='%230B1626'/><rect x='8' y='8' width='104' height='104' fill='none' stroke='%239E7E3E' stroke-width='3'/><text x='60' y='66' text-anchor='middle' dominant-baseline='middle' font-family='serif' font-size='56' font-weight='700' fill='%23D4BA82'>明</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
-<title>明金誌 MING GOLD｜香港最高回收價・買金信用卡商場優惠・即蝕試算</title>
+<title>明金誌 MING GOLD｜香港金價實收與最高回收比較</title>
 <style>
 :root{
   --bg:#FAF8F4; --surface:#FFFFFF; --navy:#0B1626; --ink:#111315;
@@ -20,135 +20,129 @@
 }
 *{box-sizing:border-box;border-radius:0!important;box-shadow:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--body);font:14.5px/1.68 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--body);font:14.5px/1.65 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 a{color:var(--ink);text-decoration:none}
 button,input,select{font:inherit;color:var(--ink)}
-.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
 @media(max-width:640px){.wrap{padding:0 16px}}
-.ribbon{background:var(--navy);color:#CFCAC0;font-size:11px;letter-spacing:.08em;padding:7px 0;text-align:center}
-.ribbon b{color:var(--gold-lt);font-weight:600;margin:0 6px 0 3px}
-header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
-.h-row{display:flex;align-items:center;justify-content:space-between;height:70px;gap:12px}
-.brand{display:flex;align-items:center;gap:12px;white-space:nowrap}
-.brand-txt{display:flex;flex-direction:column;line-height:1.15}
-.brand-zh{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--navy);letter-spacing:.16em}
+
+/* Top Ribbon & Header */
+.ribbon{background:var(--navy);color:#CFCAC0;font-size:11px;letter-spacing:.06em;padding:7px 10px;text-align:center}
+.ribbon b{color:var(--gold-lt);font-weight:600;margin:0 6px 0 2px}
+header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.h-row{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;white-space:nowrap}
+.brand-txt{display:flex;flex-direction:column;line-height:1.12}
+.brand-zh{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--navy);letter-spacing:.14em}
 .brand-en{font-size:9px;letter-spacing:.26em;color:var(--gold);text-transform:uppercase;font-weight:600;margin-top:2px}
-.h-cta{font-size:11.5px;letter-spacing:.12em;color:var(--navy);border-bottom:1px solid var(--navy);padding-bottom:2px;white-space:nowrap;font-weight:600}
-.hero{padding:40px 0 28px;display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:end;border-bottom:1px solid var(--line)}
-@media(max-width:820px){.hero{grid-template-columns:1fr;padding:28px 0 22px;gap:18px}}
-.kicker{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
-.hero h1{font-family:var(--serif);font-size:clamp(25px,3.8vw,36px);line-height:1.28;color:var(--navy);margin:0 0 10px;font-weight:600}
-.hero p{margin:0;color:var(--muted);font-size:14px;max-width:38em}
-.hero-proof{background:var(--surface);border:1px solid var(--line);border-left:2px solid var(--gold);padding:16px 20px;cursor:pointer}
-.hero-proof .lbl{font-size:10.5px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase;margin-bottom:5px}
-.hero-proof .val{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--loss);line-height:1.15}
-.hero-proof .sub{font-size:12.5px;color:var(--body);margin-top:5px}
-.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:30px;overflow-x:auto}
-@media(max-width:640px){.tabs{gap:0;justify-content:space-between}}
-.tab{background:none;border:none;border-bottom:2px solid transparent;padding:16px 2px 13px;font-size:13px;letter-spacing:.08em;color:var(--muted);cursor:pointer;white-space:nowrap;font-weight:500}
-.tab[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--navy);font-weight:700}
-.tab .t-short{display:none}
-@media(max-width:640px){
-  .tab{flex:1;text-align:center;font-size:12px;letter-spacing:.04em;padding:13px 2px 11px}
-  .tab .t-long{display:none}.tab .t-short{display:inline}
-}
-.view{display:none}
-.view.active{display:block}
-.workspace{background:var(--surface);border:1px solid var(--line);margin-bottom:40px}
-.kpi-strip{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
-@media(max-width:720px){.kpi-strip{grid-template-columns:1fr 1fr}}
-.kpi{padding:18px 20px;border-right:1px solid var(--line)}
-.kpi:last-child{border-right:none}
-@media(max-width:720px){.kpi:nth-child(2){border-right:none}.kpi:nth-child(-n+2){border-bottom:1px solid var(--line)}}
-.kpi .k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:5px}
-.kpi .v{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--navy);line-height:1.15;display:block}
-.kpi .v small{font-family:var(--sans);font-size:11px;color:var(--muted);font-weight:400;margin-left:3px}
-.kpi .n{font-size:11.5px;color:var(--muted);margin-top:4px;display:block}
-.filters{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 18px;padding:13px 20px;border-bottom:1px solid var(--line);background:#FCFBF8}
-.chips{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.chip{background:none;border:none;border-bottom:1px solid transparent;padding:3px 0;font-size:12.5px;color:var(--muted);cursor:pointer;font-weight:500}
-.chip[aria-pressed="true"]{color:var(--navy);border-bottom-color:var(--gold);font-weight:700}
+.h-cta{font-size:11.5px;letter-spacing:.1em;color:var(--navy);border-bottom:1px solid var(--navy);padding-bottom:2px;white-space:nowrap;font-weight:600}
+
+/* Hero & 2 KPI Cards */
+.hero{padding:26px 0 18px}
+.hero h1{font-family:var(--serif);font-size:clamp(22px,4.5vw,30px);line-height:1.28;color:var(--navy);margin:0 0 4px;font-weight:700}
+.hero-sub{margin:0;color:var(--muted);font-size:13px}
+.kpi-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 26px}
+.kpi-box{background:var(--surface);border:1px solid var(--line);border-top:2px solid var(--navy);padding:14px 16px}
+.kpi-box.gold-top{border-top-color:var(--gold)}
+.kpi-box .k{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.kpi-box .v{font-family:var(--serif);font-size:clamp(20px,4.2vw,26px);font-weight:700;color:var(--navy);margin:3px 0 2px;line-height:1.15}
+.kpi-box .v.gain{color:var(--gain)}
+.kpi-box .n{font-size:11px;color:var(--muted)}
+
+/* 3 Scene Router Cards (Menu Style) */
+.sec-title{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--navy);margin:0 0 12px}
+.menu-grid{display:grid;gap:12px;margin-bottom:26px}
+.menu-card{display:grid;grid-template-columns:84px 1fr;background:var(--surface);border:1px solid var(--line);padding:14px;gap:14px;align-items:center;cursor:pointer;text-align:left;width:100%;transition:border-color .15s}
+.menu-card:hover,.menu-card.active{border-color:var(--navy)}
+.menu-icon{width:84px;height:84px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.menu-body h3{font-family:var(--serif);font-size:16.5px;font-weight:700;color:var(--navy);margin:0 0 3px}
+.menu-body p{margin:0 0 8px;font-size:12.5px;color:var(--muted);line-height:1.45}
+.menu-pill{display:inline-block;background:var(--navy);color:var(--gold-lt);font-size:11.5px;font-weight:600;padding:4px 10px;letter-spacing:.03em}
+.menu-pill.outline{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+
+/* Quick Snapshot List (Above/Near Fold) */
+.snap-box{background:var(--surface);border:1px solid var(--line);margin-bottom:26px}
+.snap-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:#FCFBF8}
+.snap-head b{font-family:var(--serif);font-size:14px;color:var(--navy)}
 .unit-switch{display:inline-flex;border:1px solid var(--line);background:#fff}
-.u-btn{background:none;border:none;border-right:1px solid var(--line);padding:5px 10px;font-size:11.5px;color:var(--muted);cursor:pointer;font-weight:500}
+.u-btn{background:none;border:none;border-right:1px solid var(--line);padding:4px 9px;font-size:11px;color:var(--muted);cursor:pointer;font-weight:500}
 .u-btn:last-child{border-right:none}
 .u-btn[aria-pressed="true"]{background:var(--navy);color:var(--gold-lt);font-weight:600}
+.snap-row{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);gap:10px}
+.snap-row:last-child{border-bottom:none}
+.snap-name{font-family:var(--serif);font-size:14.5px;font-weight:600;color:var(--navy)}
+.snap-sub{display:block;font-size:11.5px;color:var(--muted)}
+.snap-nums{text-align:right;font-size:12.5px;white-space:nowrap}
+.snap-nums .buy{color:var(--navy);font-weight:600}
+.snap-nums .back{color:var(--gain);font-weight:700;display:block}
+.snap-nums .spread{font-size:11px;color:var(--muted);display:block}
+
+/* Detail Drawer / Section Views */
+.panel{display:none;background:var(--surface);border:1px solid var(--line);margin-bottom:28px}
+.panel.active{display:block}
+.panel-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background:#FCFBF8;gap:10px}
+.panel-head h2{font-family:var(--serif);font-size:16.5px;color:var(--navy);margin:0}
+.close-btn{background:none;border:1px solid var(--line);padding:4px 10px;font-size:12px;color:var(--muted);cursor:pointer}
+
 .tbl-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:right;padding:12px 14px;border-bottom:1px solid var(--line-dark);white-space:nowrap}
-th:first-child{text-align:left;padding-left:20px}
-th:last-child{padding-right:20px}
-td{padding:16px 14px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle;white-space:nowrap}
-td:first-child{text-align:left;padding-left:20px;white-space:normal}
-td:last-child{padding-right:20px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-size:10.5px;letter-spacing:.1em;color:var(--muted);font-weight:600;text-align:right;padding:11px 14px;border-bottom:1px solid var(--line-dark);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:16px}
+th:last-child,td:last-child{padding-right:16px}
+td{padding:14px;border-bottom:1px solid var(--line);text-align:right;vertical-align:middle}
 tbody tr:last-child td{border-bottom:none}
-.m-name{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--navy)}
-.m-tag{font-size:10px;letter-spacing:.08em;color:var(--gold);margin-left:6px;text-transform:uppercase;font-weight:700}
-.m-sub{font-size:12px;color:var(--muted);margin-top:2px;display:block}
-.price-num{font-weight:700;color:var(--navy);font-size:14.5px}
 .good{color:var(--gain);font-weight:700}
 .bad{color:var(--loss);font-weight:700}
-.pct{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
-.t-link{background:none;border:none;border-bottom:1px solid var(--navy);padding:0 0 2px;font-size:12px;cursor:pointer;font-weight:600;color:var(--navy)}
-.loss-head{background:var(--navy);color:#F4F1EA;padding:28px 24px;display:grid;grid-template-columns:210px 1fr;gap:28px;align-items:center}
-@media(max-width:720px){.loss-head{grid-template-columns:1fr;padding:22px 18px;gap:18px}}
-.loss-head label{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-lt);display:block;margin-bottom:6px}
-.loss-head input{width:100%;height:44px;background:transparent;border:none;border-bottom:1px solid var(--gold-lt);color:#fff;font-family:var(--serif);font-size:24px;font-weight:600;outline:none}
-.loss-head .big{font-family:var(--serif);font-size:clamp(34px,6vw,48px);color:#F29B96;line-height:1.1;margin:4px 0;font-weight:700}
-.loss-head .sub{font-size:13px;color:var(--gold-lt)}
-.bars{padding:22px 24px}
-@media(max-width:640px){.bars{padding:18px}}
-.bar-row{padding:14px 0;border-bottom:1px solid var(--line)}
+
+/* Deals Blog Cards */
+.deal-list{display:grid;gap:0}
+.deal-item{padding:16px 18px;border-bottom:1px solid var(--line)}
+.deal-item:last-child{border-bottom:none}
+.deal-badge{display:inline-block;font-size:10px;letter-spacing:.1em;color:var(--gold);border:1px solid var(--gold);padding:2px 6px;font-weight:700;margin-bottom:6px}
+.deal-item h3{font-family:var(--serif);font-size:15.5px;color:var(--navy);margin:0 0 4px}
+.deal-item p{margin:0 0 6px;font-size:13px;color:var(--body)}
+.deal-save{font-size:12.5px;font-weight:700;color:var(--gain)}
+
+/* Loss & Wedding Calculators */
+.calc-head{background:var(--navy);color:#F4F1EA;padding:22px 18px;display:grid;grid-template-columns:180px 1fr;gap:20px;align-items:center}
+@media(max-width:600px){.calc-head{grid-template-columns:1fr;gap:14px}}
+.calc-head label{font-size:10.5px;letter-spacing:.14em;color:var(--gold-lt);display:block;margin-bottom:4px}
+.calc-head input{width:100%;height:40px;background:transparent;border:none;border-bottom:1px solid var(--gold-lt);color:#fff;font-family:var(--serif);font-size:22px;font-weight:600;outline:none}
+.calc-head .big{font-family:var(--serif);font-size:clamp(30px,6vw,42px);color:#F29B96;font-weight:700;line-height:1.1}
+.calc-head .sub{font-size:12.5px;color:var(--gold-lt)}
+.bars{padding:18px}
+.bar-row{padding:10px 0;border-bottom:1px solid var(--line)}
 .bar-row:last-child{border-bottom:none}
-.bar-row .top{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:7px;gap:10px}
+.bar-row .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px}
 .bar-track{height:4px;background:var(--line);width:100%}
 .bar-fill{height:100%}
-.bar-meta{font-size:12px;color:var(--muted);margin-top:5px}
-.wed-wrap{padding:22px 24px}
-@media(max-width:640px){.wed-wrap{padding:18px 16px}}
-.wed-table input,.wed-table select{height:36px;border:none;border-bottom:1px solid var(--line);background:transparent;padding:0 5px;width:78px}
-.tog{background:none;border:1px solid var(--line);padding:4px 12px;font-size:12px;cursor:pointer;color:var(--muted)}
+.wed-table input,.wed-table select{height:34px;border:none;border-bottom:1px solid var(--line);background:transparent;width:68px;padding:0 4px}
+.tog{background:none;border:1px solid var(--line);padding:3px 10px;font-size:11.5px;cursor:pointer;color:var(--muted)}
 .tog[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .wed-item.off{opacity:.38}
-.wed-summary{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line-dark);margin-top:22px;padding-top:18px;gap:18px}
-@media(max-width:640px){.wed-summary{grid-template-columns:1fr}}
-.w-k{font-size:10.5px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
-.w-v{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--navy);margin-top:4px}
-.deal-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
-@media(max-width:720px){.deal-grid{grid-template-columns:1fr}}
-.deal-card{padding:22px 24px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
-.deal-card:nth-child(2n){border-right:none}
-@media(max-width:720px){.deal-card{border-right:none;padding:18px}}
-.deal-badge{display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:2px 7px;font-weight:700;margin-bottom:8px}
-.deal-card h3{font-family:var(--serif);font-size:17px;color:var(--navy);margin:0 0 6px}
-.deal-card p{margin:0 0 10px;font-size:13.5px;color:var(--body)}
-.deal-save{font-size:13px;font-weight:700;color:var(--gain)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;padding:0 24px 24px}
-@media(max-width:640px){.actions{padding:0 18px 20px}}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;background:var(--navy);color:#fff;border:1px solid var(--navy);cursor:pointer;font-weight:600}
-.btn.outline{background:transparent;color:var(--navy);border-color:var(--navy)}
-.partner{background:var(--surface);border:1px solid var(--line);padding:26px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;margin-bottom:36px}
-.partner h3{font-family:var(--serif);font-size:18px;margin:4px 0 6px;color:var(--navy)}
-.partner p{margin:0;color:var(--muted);font-size:13.5px;max-width:38em}
-.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid var(--line);padding:34px 0 48px}
-@media(max-width:720px){.guides{grid-template-columns:1fr;gap:20px}}
-.guides h3{font-family:var(--serif);font-size:16px;color:var(--navy);margin:0 0 6px}
-.guides p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.7}
-footer{background:var(--navy);color:#9BA3AE;padding:34px 0;font-size:12px}
-footer p{margin:0 0 8px;max-width:74em}
-footer .copy{border-top:1px solid rgba(255,255,255,.12);padding-top:14px;margin-top:16px;letter-spacing:.12em;text-transform:uppercase;color:#6E7785}
+.wed-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:16px 18px;border-top:1px solid var(--line)}
+@media(max-width:600px){.wed-summary{grid-template-columns:1fr}}
+.w-k{font-size:10.5px;color:var(--muted)}
+.w-v{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--navy)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;padding:0 18px 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 18px;font-size:12px;letter-spacing:.1em;background:var(--navy);color:#fff;border:1px solid var(--navy);cursor:pointer;font-weight:600}
+.btn.outline{background:transparent;color:var(--navy)}
+
+/* Footer */
+footer{background:var(--navy);color:#9BA3AE;padding:28px 0;font-size:12px;margin-top:20px}
+footer p{margin:0 0 6px}
+footer .copy{border-top:1px solid rgba(255,255,255,.12);padding-top:12px;margin-top:12px;color:#6E7785;letter-spacing:.1em}
 </style>
 </head>
 <body>
 
 <div class="ribbon">
-  <div class="wrap" id="ribbon-text">
-    平價 <b>HK$34,305</b>/兩 · 飾金買入最平 <b>HK$41,470</b> · 最高回收 <b>HK$33,950</b>
-  </div>
+  平價 <b>HK$34,305</b>/兩 · 飾金買入 <b>HK$41,470</b> · 最高回收 <b>HK$33,950</b>
 </div>
 
 <header>
   <div class="wrap h-row">
-    <a href="#" class="brand">
+    <a href="#" class="brand" onclick="closePanels()">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="38" height="38" aria-hidden="true">
         <rect width="120" height="120" fill="#0B1626"/>
         <rect x="8" y="8" width="104" height="104" fill="none" stroke="#9E7E3E" stroke-width="2"/>
@@ -164,418 +158,346 @@ footer .copy{border-top:1px solid rgba(255,255,255,.12);padding-top:14px;margin-
   </div>
 </header>
 
-<div class="wrap">
+<main class="wrap">
+  <!-- Hero -->
   <section class="hero">
-    <div>
-      <span class="kicker">Hong Kong Gold Spread, Buyback &amp; Rebate Index</span>
-      <h1>邊度回收最高價、邊度疊加優惠最抵。<br>計清實收先出手。</h1>
-      <p>唔止睇牌價——直接比較香港最高回收渠道、商場與信用卡買金回贈實收成本，連 2% 佣金與火耗一併計算。</p>
-    </div>
-    <div class="hero-proof" onclick="goTab('deals-view')">
-      <div class="lbl">買金疊加信用卡＋商場優惠</div>
-      <div class="val" style="color:var(--gain)">每兩慳 HK$2,800+</div>
-      <div class="sub">大牌子原價連佣金 $42,300/兩 → 疊加回贈實付約 $39,500/兩（按此看攻略）。</div>
-    </div>
+    <h1>香港金價實收與最高回收比較</h1>
+    <p class="hero-sub" id="hero-date">2026年12月26日快照 · 唔鬥牌價、鬥實收透明</p>
   </section>
 
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" aria-selected="true" data-tab="compare-view">
-      <span class="t-long">01 · 買入及最高回收比較</span><span class="t-short">格價/回收</span>
+  <!-- 2 Big KPIs -->
+  <div class="kpi-pair">
+    <div class="kpi-box">
+      <div class="k">飾金買入最平</div>
+      <div class="v" id="kpi-jbuy">HK$41,470<small>/兩</small></div>
+      <div class="n">全場最平 · 未計 2% 佣金</div>
+    </div>
+    <div class="kpi-box gold-top">
+      <div class="k">全港最高回收</div>
+      <div class="v gain" id="kpi-jback">HK$33,950<small>/兩</small></div>
+      <div class="n">免火耗回收商 · 連鎖約 $33,050</div>
+    </div>
+  </div>
+
+  <!-- 3 Menu-style Router Cards -->
+  <h2 class="sec-title">今日你想做乜？一鍵睇專屬數據</h2>
+  <div class="menu-grid">
+    <button class="menu-card" onclick="openPanel('panel-invest')">
+      <div class="menu-icon">
+        <svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#9E7E3E" stroke-width="2">
+          <path d="M14 44 L22 24 H42 L50 44 Z" fill="#EFE4CC"/>
+          <path d="M22 24 L26 32 H38 L42 24"/>
+          <line x1="10" y1="48" x2="54" y2="48" stroke="#0B1626"/>
+        </svg>
+      </div>
+      <div class="menu-body">
+        <h3>買金投資 / 儲值</h3>
+        <p>銀行金條、紙黃金、金粒 · 差價僅 0.8% 起</p>
+        <span class="menu-pill">最平買入 HK$34,104/兩起 →</span>
+      </div>
     </button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="deals-view">
-      <span class="t-long">02 · 商場／信用卡買金優惠</span><span class="t-short">優惠回贈</span>
+
+    <button class="menu-card" onclick="openPanel('panel-wedding')">
+      <div class="menu-icon">
+        <svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#9E7E3E" stroke-width="2.5">
+          <circle cx="25" cy="34" r="14" fill="#EFE4CC" fill-opacity="0.5"/>
+          <circle cx="39" cy="30" r="14" fill="none"/>
+        </svg>
+      </div>
+      <div class="menu-body">
+        <h3>買婚嫁金飾 / 送禮自戴</h3>
+        <p>婚嫁計算器 · 疊加商場券＋信用卡回贈攻略</p>
+        <span class="menu-pill">婚嫁計算器與回贈情報 →</span>
+      </div>
     </button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="loss-view">
-      <span class="t-long">03 · 即買即賣試算</span><span class="t-short">即蝕試算</span>
-    </button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="wedding-view">
-      <span class="t-long">04 · 婚嫁金飾計算器</span><span class="t-short">婚嫁</span>
+
+    <button class="menu-card" onclick="openPanel('panel-sell')">
+      <div class="menu-icon">
+        <svg viewBox="0 0 64 64" width="46" height="46" fill="none" stroke="#0B1626" stroke-width="2">
+          <rect x="12" y="22" width="40" height="28" fill="#EFE4CC"/>
+          <line x1="20" y1="30" x2="44" y2="30" stroke="#9E7E3E"/>
+          <circle cx="32" cy="40" r="4" fill="#9E7E3E" stroke="none"/>
+        </svg>
+      </div>
+      <div class="menu-body">
+        <h3>放金套現 / 賣舊金</h3>
+        <p>最高回收商比較 · 免火耗實收 · 防伏清單</p>
+        <span class="menu-pill outline">全港最高回收 $33,950/兩 →</span>
+      </div>
     </button>
   </div>
 
-  <!-- VIEW 1: COMPARE & BUYBACK -->
-  <section class="view active" id="compare-view">
-    <div class="workspace">
-      <div class="kpi-strip">
-        <div class="kpi"><span class="k">國際平價換算</span><span class="v" id="kpi-spot">—</span><span class="n" id="kpi-spot-sub">—</span></div>
-        <div class="kpi"><span class="k">飾金最平買入</span><span class="v" id="kpi-jbuy">—</span><span class="n">未計 2% 佣金及手工</span></div>
-        <div class="kpi"><span class="k">全港最高回收</span><span class="v good" id="kpi-jback">—</span><span class="n">高價回收商／免火耗樣本</span></div>
-        <div class="kpi"><span class="k">連鎖 vs 高價回收差</span><span class="v" style="color:var(--gold)">+HK$900<small>/兩</small></span><span class="n">賣 3 兩多收約 HK$2,700</span></div>
-      </div>
-
-      <div class="filters">
-        <div class="chips" role="group" aria-label="類別篩選">
-          <button class="chip" data-filter="all" aria-pressed="true">全部</button>
-          <button class="chip" data-filter="buyback" aria-pressed="false">高價回收榜</button>
-          <button class="chip" data-filter="jewel" aria-pressed="false">飾金</button>
-          <button class="chip" data-filter="bar" aria-pressed="false">實金條</button>
-          <button class="chip" data-filter="paper" aria-pressed="false">紙黃金</button>
-        </div>
-        <div class="unit-switch" role="group" aria-label="計價單位切換">
-          <button class="u-btn" data-unit="hkd_tael" aria-pressed="true">HK$/兩</button>
-          <button class="u-btn" data-unit="hkd_gram" aria-pressed="false">HK$/克</button>
-          <button class="u-btn" data-unit="rmb_gram" aria-pressed="false">RMB/克</button>
-        </div>
-      </div>
-
-      <div class="tbl-wrap">
-        <table id="cmp-table">
-          <thead>
-            <tr>
-              <th>商戶 / 渠道</th>
-              <th id="th-buy">買入價 (HK$/兩)</th>
-              <th id="th-back">回收價 (HK$/兩)</th>
-              <th>買賣差價</th>
-              <th>試算</th>
-            </tr>
-          </thead>
-          <tbody id="cmp-body"></tbody>
-        </table>
+  <!-- Today's Quick Snapshot -->
+  <div class="snap-box">
+    <div class="snap-head">
+      <b>今日精選格價</b>
+      <div class="unit-switch" role="group" aria-label="計價單位切換">
+        <button class="u-btn" data-unit="hkd_tael" aria-pressed="true">HK$/兩</button>
+        <button class="u-btn" data-unit="hkd_gram" aria-pressed="false">HK$/克</button>
+        <button class="u-btn" data-unit="rmb_gram" aria-pressed="false">RMB/克</button>
       </div>
     </div>
-  </section>
-
-  <!-- VIEW 2: DEALS & CREDIT CARD REBATES -->
-  <section class="view" id="deals-view">
-    <div class="workspace">
-      <div class="loss-head">
-        <div>
-          <label for="deal-amt">預計買飾金金額 (HK$)</label>
-          <input id="deal-amt" type="number" inputmode="decimal" min="0" step="any" value="50000">
-        </div>
-        <div>
-          <div style="font-size:11.5px;letter-spacing:.12em;color:#CBD2DC;text-transform:uppercase">疊加「商場回贈 ＋ 高回贈信用卡 ＋ 手工折」</div>
-          <div class="big" style="color:#A7F3D0" id="deal-save-big">慳約 HK$3,850</div>
-          <div class="sub" id="deal-save-sub">原價連佣金 $50,000 → 扣回贈實付 $46,150（約 92.3 折）</div>
-        </div>
-      </div>
-
-      <div class="deal-grid">
-        <div class="deal-card">
-          <span class="deal-badge">第一層 · 商場購物禮券</span>
-          <h3>新地／九龍倉／領展商場周末賞</h3>
-          <p>大牌子金舖進駐嘅商場（如沙田新城市、旺角 MOKO、尖沙咀海港城）常設單一簽賬滿額送商場電子禮券，回贈率一般約 <b>3% – 5%</b>，可直接當現金或換超市／餐飲券。</p>
-          <div class="deal-save">示範：買 $50,000 賺約 $1,500 – $2,500 商場券</div>
-        </div>
-
-        <div class="deal-card">
-          <span class="deal-badge">第二層 · 信用卡簽賬回贈</span>
-          <h3>大額本地簽賬 / 迎新 / 流動支付卡</h3>
-          <p>留意部分銀行將「珠寶金行」排除喺基本積分外，但指定推廣期（如滙豐最紅自主賞「賞品味／賞家居」、渣打國泰／Smart 卡指定推廣或新卡迎新）可食盡 <b>2.4% – 6%</b> 回贈。</p>
-          <div class="deal-save">示範：食盡 3% 信用卡回贈再慳 $1,500</div>
-        </div>
-
-        <div class="deal-card">
-          <span class="deal-badge">第三層 · 金舖手工費及免佣</span>
-          <h3>婚嫁節／會員日手工全免＋免 2% 佣金</h3>
-          <p>連鎖金舖正價買飾金收 <b>2% 佣金＋每件 $600–$3,000 手工費</b>；部分金舖婚嫁推廣或合作細舖直接免 2% 佣金及減免手工費，單計呢項已慳過千。</p>
-          <div class="deal-save">示範：買 2 兩龍鳳鈪免佣＋減手工慳約 $2,400</div>
-        </div>
-
-        <div class="deal-card">
-          <span class="deal-badge">實戰心法 · 買前必問 3 句</span>
-          <h3>點樣先唔會「賺咗回贈、蝕返牌價」？</h3>
-          <p>① 問清楚「禮券回贈計唔計金粒／金條」（多數只限足金飾金）；② 拆單簽賬食盡商場兩張卡上限；③ 計完回贈之後，用下面「即蝕試算」對比銀行金條差價。</p>
-          <div class="deal-save">提醒：投資儲金直接買銀行金條更平</div>
-        </div>
-      </div>
-
-      <div class="actions">
-        <a class="btn" id="wa-deal" href="https://wa.me/85200000000?text=ref%3Ddeals">WhatsApp 查詢合作金舖免佣優惠</a>
-        <button class="btn outline" type="button" onclick="goTab('loss-view')">去計扣回贈後即蝕幾多</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- VIEW 3: INSTANT LOSS -->
-  <section class="view" id="loss-view">
-    <div class="workspace">
-      <div class="loss-head">
-        <div>
-          <label for="loss-amt">買入預算 (HK$)</label>
-          <input id="loss-amt" type="number" inputmode="decimal" min="0" step="any" value="50000">
-        </div>
-        <div>
-          <div style="font-size:11.5px;letter-spacing:.12em;color:#CBD2DC;text-transform:uppercase">買金舖飾金 · 出門口即賣帳面蝕</div>
-          <div class="big" id="loss-big">-HK$10,602</div>
-          <div class="sub" id="loss-sub">即蝕 21.2% · 金價要升 26.9% 先打和</div>
-        </div>
-      </div>
-      <div class="bars">
-        <div class="bar-row">
-          <div class="top"><b>金舖飾金（連 2% 佣金，未計手工費）</b><span class="bad" id="b-j-txt">—</span></div>
-          <div class="bar-track"><div class="bar-fill" id="b-j" style="width:100%;background:var(--loss)"></div></div>
-          <div class="bar-meta" id="b-j-meta">—</div>
-        </div>
-        <div class="bar-row">
-          <div class="top"><b>銀行金條（恒生 5 兩裝）</b><span class="good" id="b-b-txt">—</span></div>
-          <div class="bar-track"><div class="bar-fill" id="b-b" style="width:8%;background:var(--gold)"></div></div>
-          <div class="bar-meta" id="b-b-meta">—</div>
-        </div>
-        <div class="bar-row">
-          <div class="top"><b>紙黃金（恒生）</b><span class="good" id="b-p-txt">—</span></div>
-          <div class="bar-track"><div class="bar-fill" id="b-p" style="width:4%;background:var(--gain)"></div></div>
-          <div class="bar-meta" id="b-p-meta">—</div>
-        </div>
-      </div>
-      <div class="actions">
-        <button class="btn" id="btn-img" type="button">下載分享圖</button>
-        <button class="btn outline" id="btn-copy-loss" type="button">複製 WhatsApp 文字</button>
-        <a class="btn outline" id="wa-loss" href="https://wa.me/85200000000?text=ref%3Dloss">WhatsApp 問高價回收</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- VIEW 4: WEDDING -->
-  <section class="view" id="wedding-view">
-    <div class="workspace">
-      <div class="wed-wrap">
-        <p style="margin:0 0 16px;color:var(--muted);font-size:13.5px">輸入重量及手工費，即時比較連鎖正價 vs 細舖免佣實付。</p>
-        <div class="tbl-wrap">
-          <table class="wed-table">
-            <thead><tr><th>項目</th><th>揀選</th><th>重量</th><th>單位</th><th>手工費 (HK$)</th></tr></thead>
-            <tbody>
-              <tr class="wed-item" data-id="bangle"><td><span class="m-name">龍鳳鈪（一對）</span></td><td><button class="tog" aria-pressed="true">已揀</button></td><td><input class="ww" type="number" step="any" value="2"></td><td><select class="wu"><option value="tael" selected>兩</option><option value="mace">錢</option><option value="gram">克</option></select></td><td><input class="wf" type="number" step="any" value="3000"></td></tr>
-              <tr class="wed-item" data-id="pig"><td><span class="m-name">金豬牌</span></td><td><button class="tog" aria-pressed="true">已揀</button></td><td><input class="ww" type="number" step="any" value="0.5"></td><td><select class="wu"><option value="tael" selected>兩</option><option value="mace">錢</option><option value="gram">克</option></select></td><td><input class="wf" type="number" step="any" value="800"></td></tr>
-              <tr class="wed-item" data-id="chain"><td><span class="m-name">金鏈</span></td><td><button class="tog" aria-pressed="true">已揀</button></td><td><input class="ww" type="number" step="any" value="0.8"></td><td><select class="wu"><option value="tael" selected>兩</option><option value="mace">錢</option><option value="gram">克</option></select></td><td><input class="wf" type="number" step="any" value="1200"></td></tr>
-              <tr class="wed-item" data-id="earrings"><td><span class="m-name">耳環</span></td><td><button class="tog" aria-pressed="true">已揀</button></td><td><input class="ww" type="number" step="any" value="0.2"></td><td><select class="wu"><option value="tael" selected>兩</option><option value="mace">錢</option><option value="gram">克</option></select></td><td><input class="wf" type="number" step="any" value="600"></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="wed-summary">
-          <div><div class="w-k">連鎖實付（連 2% 佣金＋手工）</div><div class="w-v" id="wk-chain">—</div><div class="m-sub" id="wk-w">總重 —</div></div>
-          <div><div class="w-k">細舖免佣情境</div><div class="w-v" id="wk-small">—</div><div class="m-sub" id="wk-save">可慳 —</div></div>
-          <div><div class="w-k">按最高回收價套現</div><div class="w-v" id="wk-back">—</div><div class="m-sub" id="wk-pct">保值率 —</div></div>
-        </div>
-      </div>
-      <div class="actions">
-        <button class="btn" id="btn-copy-wed" type="button">複製分享清單</button>
-        <a class="btn outline" id="wa-wed" href="https://wa.me/85200000000?text=ref%3Dwed">WhatsApp 問婚嫁報價</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Partner Slot -->
-  <div class="partner">
-    <div>
-      <span class="kicker">Partner Merchant · 認證回收／免佣金商</span>
-      <h3>［合作金舖 / 高價回收商名稱］</h3>
-      <p>提供今日免佣飾金、高價免火耗回收實收報價。格完價一撳 WhatsApp 鎖定報價，排名按差價，廣告不可買排名。</p>
-    </div>
-    <a class="btn" id="partner-wa" href="https://wa.me/85200000000?text=ref%3Dpartner_slot">WhatsApp 問實價</a>
+    <div id="snap-list"></div>
   </div>
 
-  <!-- Editorial Guides -->
-  <section class="guides">
-    <div>
-      <h3>放金 5 步防伏</h3>
-      <p>出門前磅重影相留底；入舖先問實收尾數、扣唔扣火耗（連鎖店收非本店金通常扣 4–10%，高價回收商可免火耗）、格三間先決定。</p>
+  <!-- PANEL 1: INVEST -->
+  <section class="panel" id="panel-invest">
+    <div class="panel-head">
+      <h2>投資儲值：銀行金條 / 紙黃金</h2>
+      <button class="close-btn" onclick="closePanels()">收起</button>
     </div>
-    <div>
-      <h3>買金食盡回贈次序</h3>
-      <p>先鎖定商場周末禮券（約 3–5%）→ 再用支援珠寶簽賬高回贈信用卡（約 2.4–6%）→ 最後向店員爭取免佣或手工折扣。</p>
-    </div>
-    <div>
-      <h3>單位換算</h3>
-      <p>香港 1 兩 = 10 錢 = 37.429 克；內地 1 兩 = 50 克。跨店或中港格價時，統一撳上面轉做「每克」最穩陣。</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>渠道</th><th>你買入價</th><th>你賣出實收</th><th>差價</th></tr></thead>
+        <tbody id="tbl-invest"></tbody>
+      </table>
     </div>
   </section>
-</div>
+
+  <!-- PANEL 2: WEDDING & DEALS -->
+  <section class="panel" id="panel-wedding">
+    <div class="panel-head">
+      <h2>婚嫁金飾計算器 ＋ 最新商場/卡優惠</h2>
+      <button class="close-btn" onclick="closePanels()">收起</button>
+    </div>
+
+    <div class="calc-head">
+      <div>
+        <label for="loss-amt">飾金預算 (HK$)</label>
+        <input id="loss-amt" type="number" inputmode="decimal" value="50000">
+      </div>
+      <div>
+        <div style="font-size:11px;color:#CBD2DC;letter-spacing:.08em">買飾金出門口即賣帳面蝕（未計手工費）</div>
+        <div class="big" id="loss-big">-HK$10,602</div>
+        <div class="sub" id="loss-sub">即蝕 21.2% · 要升 26.9% 先打和</div>
+      </div>
+    </div>
+
+    <div class="bars">
+      <div class="bar-row"><div class="top"><b>金舖飾金（連 2% 佣金）</b><span class="bad" id="b-j-txt">—</span></div><div class="bar-track"><div class="bar-fill" id="b-j" style="width:100%;background:var(--loss)"></div></div></div>
+      <div class="bar-row"><div class="top"><b>銀行金條（恒生 5 兩裝）</b><span class="good" id="b-b-txt">—</span></div><div class="bar-track"><div class="bar-fill" id="b-b" style="width:8%;background:var(--gold)"></div></div></div>
+      <div class="bar-row"><div class="top"><b>紙黃金（恒生）</b><span class="good" id="b-p-txt">—</span></div><div class="bar-track"><div class="bar-fill" id="b-p" style="width:4%;background:var(--gain)"></div></div></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btn-img" type="button">下載即蝕分享圖</button>
+      <a class="btn outline" id="wa-wed" href="https://wa.me/85200000000?text=ref%3Dwed">WhatsApp 問免佣優惠</a>
+    </div>
+
+    <div class="tbl-wrap" style="border-top:1px solid var(--line)">
+      <table class="wed-table">
+        <thead><tr><th>項目</th><th>揀選</th><th>重量</th><th>單位</th><th>手工(HK$)</th></tr></thead>
+        <tbody>
+          <tr class="wed-item"><td>龍鳳鈪(對)</td><td><button class="tog" aria-pressed="true">已揀</button></td><td><input class="ww" type="number" step="any" value="2"></td><td><select class="wu"><option value="tael" selected>兩</option><option value="mace">錢</option><option value="gram">克</option></select></td><td><input class="wf" type="number" value="3000"></td></tr>
+          <tr class="wed-item"><td>金豬牌</td><td><button class="tog" aria-pressed="true">已揀</button></td><td><input class="ww" type="number" step="any" value="0.5"></td><td><select class="wu"><option value="tael" selected>兩</option><option value="mace">錢</option><option value="gram">克</option></select></td><td><input class="wf" type="number" value="800"></td></tr>
+          <tr class="wed-item"><td>金鏈</td><td><button class="tog" aria-pressed="true">已揀</button></td><td><input class="ww" type="number" step="any" value="0.8"></td><td><select class="wu"><option value="tael" selected>兩</option><option value="mace">錢</option><option value="gram">克</option></select></td><td><input class="wf" type="number" value="1200"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="wed-summary">
+      <div><div class="w-k">連鎖實付（連 2% 佣＋手工）</div><div class="w-v" id="wk-chain">—</div></div>
+      <div><div class="w-k">細舖免佣實付</div><div class="w-v good" id="wk-small">—</div></div>
+      <div><div class="w-k">按最高回收價套現</div><div class="w-v" id="wk-back">—</div></div>
+    </div>
+
+    <div class="snap-head" style="border-top:1px solid var(--line)"><b>最新買金商場 / 信用卡優惠情報</b></div>
+    <div class="deal-list" id="deals-list"></div>
+  </section>
+
+  <!-- PANEL 3: SELL / BUYBACK -->
+  <section class="panel" id="panel-sell">
+    <div class="panel-head">
+      <h2>放金套現：全港最高回收榜與防伏清單</h2>
+      <button class="close-btn" onclick="closePanels()">收起</button>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>回收渠道</th><th>你賣出實收</th><th>火耗 / 備註</th></tr></thead>
+        <tbody id="tbl-sell"></tbody>
+      </table>
+    </div>
+    <div style="padding:16px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--body)">
+      <b>放金 5 步防伏：</b>出門前磅重影相留底；入舖先問實收尾數、扣唔扣火耗（連鎖店收非本店金通常扣 4–10%）、有冇其他收費；格至少兩間先決定。
+    </div>
+    <div class="actions">
+      <a class="btn" id="wa-sell" href="https://wa.me/85200000000?text=ref%3Dsell">WhatsApp 問今日最高回收價</a>
+    </div>
+  </section>
+</main>
 
 <footer>
   <div class="wrap">
-    <p>免責聲明：本頁價格為公開報價快照及市場常見回贈估算，並非即時報價。實際買入價、回收價、火耗及信用卡／商場優惠條款以商戶及發卡機構當日公佈為準。</p>
-    <p class="copy">© 2026 明金誌 MING GOLD · 香港金價實收與回收比較</p>
+    <p>明金誌 · 非即時報價，實際買入價、回收價、火耗及信用卡／商場優惠條款以商戶及發卡機構當日公佈為準。</p>
+    <p class="copy">© 2026 明金誌 MING GOLD</p>
   </div>
 </footer>
 
 <script>
-const FALLBACK_DATA = {
-  updated_at: "2026-12-26 14:30 HKT",
+const FALLBACK_PRICES = {
+  updated_at: "2026-12-26",
+  date_label: "2026年12月26日快照",
   spot_hkd_tael: 34305,
   hkd_to_rmb: 0.8534,
   jewel_best_buy: 41470,
   jewel_best_back: 33950,
   wa_number: "85200000000",
   rows: [
-    { cat:"buyback", name:"忠記／專業高價回收商樣本", tag:"回收最高", sub:"999.9 足金回收 · 唔扣火耗，即時轉數快／現金", buy:36800, back:33950, spreadText:"高連鎖約 $900/兩", action:"loss" },
-    { cat:"paper", name:"恒生銀行", tag:"儲金最平", sub:"紙黃金 · 電子結單，不可提貨", buy:34104, back:33830, spreadText:"0.80%", action:"loss" },
-    { cat:"bar", name:"上海商業銀行", tag:"銀行金條", sub:"實金條 · 1兩／5兩裝", buy:35140, back:34540, spreadText:"1.71%", action:"loss" },
-    { cat:"bar", name:"恒生銀行", tag:"", sub:"實金條 · 5兩裝每兩計，須預約", buy:34790, back:34190, spreadText:"1.72%", action:"loss" },
-    { cat:"buyback", name:"景福珠寶", tag:"", sub:"999.9 實金條／回收參考", buy:36855, back:33295, spreadText:"9.66%", action:"loss" },
-    { cat:"jewel", name:"全場飾金最優樣本", tag:"跨舖最優", sub:"gpricehk 10間樣本（未疊加商場信用卡回贈）", buy:41470, back:33330, spreadText:"19.63%＋費用", action:"deals" },
-    { cat:"jewel", name:"大型連鎖金舖（周大福／周生生等）", tag:"可食商場卡回贈", sub:"足金飾金 · 另加 2% 佣金及手工費，可疊加商場券", buy:41550, back:33050, spreadText:"20.46%＋費用", action:"wedding" }
+    { cat:"buyback", name:"忠記 / 免火耗高價回收", tag:"回收最高", sub:"999.9 足金回收 · 即時轉數快/現金", buy:36800, back:33950, note:"唔扣火耗（高連鎖約 $900/兩）" },
+    { cat:"paper", name:"恒生銀行（紙黃金）", tag:"差價最細", sub:"電子結單，不可提貨", buy:34104, back:33830, note:"0.80%" },
+    { cat:"bar", name:"恒生銀行（實金條）", tag:"銀行金條", sub:"5兩裝每兩計，須預約", buy:34790, back:34190, note:"1.72%" },
+    { cat:"bar", name:"上海商業銀行", tag:"銀行金條", sub:"1兩／5兩裝", buy:35140, back:34540, note:"1.71%" },
+    { cat:"jewel", name:"周大福 / 連鎖飾金", tag:"可食商場券", sub:"另加 2% 佣金及手工費", buy:41550, back:33050, note:"非本店金多數扣 4–10% 火耗" }
   ]
 };
 
-let PRICE_DATA = FALLBACK_DATA;
+const FALLBACK_DEALS = [
+  { tag:"商場＋信用卡 · 至 2026-12-31", title:"新地商場 × 中銀信用卡 / BoC Pay+ 任務賞", summary:"單一簽賬滿指定金額賺 Point Dollar 及商場券；留意買金條/金粒多數不計，買飾金前先向商場確認。", save_est:"疊加回贈實付約 92 折起" },
+  { tag:"放金攻略 · 長期適用", title:"全港最高回收價：邊度免扣火耗？", summary:"自家銀行金條回賣銀行差價最窄；舊飾金賣畀免火耗回收商通常比連鎖店收非本店金多收數百至近千元一兩。", save_est:"賣 3 兩飾金可多收約 $1,500 – $2,700" }
+];
+
+let DATA = FALLBACK_PRICES;
+let DEALS = FALLBACK_DEALS;
 const TAEL = 37.429;
-let currentUnit = "hkd_tael";
-let currentFilter = "all";
+let unit = "hkd_tael";
 
-const fmtHKD = n => isFinite(n) ? "HK$" + Math.round(n).toLocaleString("en-HK") : "—";
-const pct = n => isFinite(n) ? n.toFixed(1) + "%" : "—";
+const fmtHKD = n => "HK$" + Math.round(n).toLocaleString("en-HK");
+const pct = n => n.toFixed(1) + "%";
+function fmtUnit(hkdTael) {
+  if (unit === "hkd_gram") return "HK$" + Math.round(hkdTael / TAEL).toLocaleString("en-HK");
+  if (unit === "rmb_gram") return "¥" + Math.round((hkdTael / TAEL) * DATA.hkd_to_rmb).toLocaleString("en-HK");
+  return "HK$" + Math.round(hkdTael).toLocaleString("en-HK");
+}
+function unitText() {
+  return unit === "hkd_gram" ? "/克" : (unit === "rmb_gram" ? "/克" : "/兩");
+}
 
-function formatPrice(hkdPerTael) {
-  if (currentUnit === "hkd_gram") return Math.round(hkdPerTael / TAEL).toLocaleString("en-HK");
-  if (currentUnit === "rmb_gram") return Math.round((hkdPerTael / TAEL) * PRICE_DATA.hkd_to_rmb).toLocaleString("en-HK");
-  return Math.round(hkdPerTael).toLocaleString("en-HK");
+function renderAll() {
+  document.getElementById("hero-date").textContent = `${DATA.date_label} · 唔鬥牌價、鬥實收透明`;
+  document.getElementById("kpi-jbuy").innerHTML = `${fmtUnit(DATA.jewel_best_buy)}<small>${unitText()}</small>`;
+  document.getElementById("kpi-jback").innerHTML = `${fmtUnit(DATA.jewel_best_back)}<small>${unitText()}</small>`;
+
+  // Snapshot (top 3 clearest rows)
+  const snap = [DATA.rows[0], DATA.rows[1], DATA.rows[4]].filter(Boolean);
+  document.getElementById("snap-list").innerHTML = snap.map(r => `
+    <div class="snap-row">
+      <div><span class="snap-name">${r.name}</span><span class="snap-sub">${r.tag} · ${r.sub}</span></div>
+      <div class="snap-nums">
+        <span class="buy">買入 ${fmtUnit(r.buy)}</span>
+        <span class="back">回收 ${fmtUnit(r.back)}</span>
+        <span class="spread">差價 ${fmtUnit(r.buy - r.back)}</span>
+      </div>
+    </div>`).join("");
+
+  // Invest table
+  document.getElementById("tbl-invest").innerHTML = DATA.rows.filter(r => r.cat === "paper" || r.cat === "bar").map(r => `
+    <tr>
+      <td><b>${r.name}</b><br><span style="font-size:11.5px;color:var(--muted)">${r.sub}</span></td>
+      <td>${fmtUnit(r.buy)}</td>
+      <td class="good">${fmtUnit(r.back)}</td>
+      <td>${fmtUnit(r.buy - r.back)}<br><span style="font-size:11px;color:var(--muted)">${r.note}</span></td>
+    </tr>`).join("");
+
+  // Sell table
+  document.getElementById("tbl-sell").innerHTML = DATA.rows.filter(r => r.cat === "buyback" || r.cat === "jewel").map(r => `
+    <tr>
+      <td><b>${r.name}</b><br><span style="font-size:11.5px;color:var(--muted)">${r.sub}</span></td>
+      <td class="good" style="font-size:15px">${fmtUnit(r.back)}</td>
+      <td style="font-size:12px;color:var(--muted)">${r.note}</td>
+    </tr>`).join("");
+
+  // Deals list
+  document.getElementById("deals-list").innerHTML = DEALS.map(d => `
+    <div class="deal-item">
+      <span class="deal-badge">${d.tag}</span>
+      <h3>${d.title}</h3>
+      <p>${d.summary}</p>
+      <div class="deal-save">${d.save_est}</div>
+    </div>`).join("");
+
+  calcLoss(); calcWed();
 }
-function unitLabel() {
-  if (currentUnit === "hkd_gram") return "HK$/克";
-  if (currentUnit === "rmb_gram") return "RMB/克";
-  return "HK$/兩";
+
+function openPanel(id) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  const el = document.getElementById(id);
+  if (el) { el.classList.add("active"); el.scrollIntoView({ behavior: "smooth", block: "start" }); }
 }
-function renderRibbon() {
-  document.getElementById("ribbon-text").innerHTML =
-    `平價 <b>${fmtHKD(PRICE_DATA.spot_hkd_tael)}</b>/兩 · 飾金買入 <b>${fmtHKD(PRICE_DATA.jewel_best_buy)}</b> · 最高回收 <b>${fmtHKD(PRICE_DATA.jewel_best_back)}</b> · ${PRICE_DATA.updated_at}`;
+function closePanels() {
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
 }
-function renderKPIs() {
-  const ul = unitLabel();
-  document.getElementById("kpi-spot").innerHTML = `${formatPrice(PRICE_DATA.spot_hkd_tael)}<small>${ul}</small>`;
-  document.getElementById("kpi-spot-sub").textContent = currentUnit === "hkd_tael"
-    ? `約 HK$${(PRICE_DATA.spot_hkd_tael / TAEL).toFixed(1)} / 克`
-    : `參考匯率 1 HKD ≈ ${PRICE_DATA.hkd_to_rmb} RMB`;
-  document.getElementById("kpi-jbuy").innerHTML = `${formatPrice(PRICE_DATA.jewel_best_buy)}<small>${ul}</small>`;
-  document.getElementById("kpi-jback").innerHTML = `${formatPrice(PRICE_DATA.jewel_best_back)}<small>${ul}</small>`;
-  document.getElementById("th-buy").textContent = `買入價 (${ul})`;
-  document.getElementById("th-back").textContent = `回收價 (${ul})`;
-}
-function renderTable() {
-  const body = document.getElementById("cmp-body");
-  body.innerHTML = "";
-  PRICE_DATA.rows.forEach(r => {
-    if (currentFilter !== "all" && r.cat !== currentFilter) return;
-    const diff = r.buy - r.back;
-    const isGood = (diff / r.buy) < 0.05 || r.cat === "buyback";
-    const actionLabel = r.action === "wedding" ? "婚嫁試算" : (r.action === "deals" ? "計回贈優惠" : "試算即蝕");
-    const tr = document.createElement("tr");
-    tr.innerHTML = `
-      <td><span class="m-name">${r.name}</span>${r.tag ? `<span class="m-tag">${r.tag}</span>` : ""}<span class="m-sub">${r.sub}</span></td>
-      <td class="price-num">${formatPrice(r.buy)}</td>
-      <td class="price-num ${r.cat === "buyback" ? "good" : ""}">${formatPrice(r.back)}</td>
-      <td class="${isGood ? "good" : "bad"}">${formatPrice(diff)}<span class="pct">${r.spreadText}</span></td>
-      <td><button class="t-link" onclick="goTab('${r.action}-view')">${actionLabel}</button></td>
-    `;
-    body.appendChild(tr);
-  });
-}
-function goTab(id) {
-  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id ? "true" : "false"));
-  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === id));
-}
-document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => goTab(b.dataset.tab)));
-document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
-  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", "false"));
-  c.setAttribute("aria-pressed", "true");
-  currentFilter = c.dataset.filter;
-  renderTable();
-}));
-document.querySelectorAll(".u-btn").forEach(u => u.addEventListener("click", () => {
+
+document.querySelectorAll(".u-btn").forEach(b => b.addEventListener("click", () => {
   document.querySelectorAll(".u-btn").forEach(x => x.setAttribute("aria-pressed", "false"));
-  u.setAttribute("aria-pressed", "true");
-  currentUnit = u.dataset.unit;
-  renderKPIs();
-  renderTable();
+  b.setAttribute("aria-pressed", "true");
+  unit = b.dataset.unit;
+  renderAll();
 }));
-function calcDeal() {
-  const amt = parseFloat(document.getElementById("deal-amt").value) || 0;
-  const rebateRate = 0.077; // 約 4.5% 商場券 + 3.2% 信用卡回贈示例
-  const saved = amt * rebateRate;
-  const net = amt - saved;
-  document.getElementById("deal-save-big").textContent = "慳約 " + fmtHKD(saved);
-  document.getElementById("deal-save-sub").textContent = `原價連佣金 ${fmtHKD(amt)} → 扣商場及信用卡回贈實付 ${fmtHKD(net)}（約 ${((1 - rebateRate) * 100).toFixed(1)} 折）`;
-}
-document.getElementById("deal-amt").addEventListener("input", calcDeal);
 
-function flashCopy(btn, okText) {
-  const orig = btn.textContent;
-  btn.textContent = okText;
-  setTimeout(() => { btn.textContent = orig; }, 1800);
-}
 function calcLoss() {
   const amt = parseFloat(document.getElementById("loss-amt").value) || 0;
-  const data = [
-    { id: "j", name: "金舖飾金", buy: PRICE_DATA.jewel_best_buy * 1.02, back: 33330 },
+  const arr = [
+    { id: "j", name: "金舖飾金", buy: DATA.jewel_best_buy * 1.02, back: 33330 },
     { id: "b", name: "銀行金條", buy: 34790, back: 34190 },
     { id: "p", name: "紙黃金", buy: 34104, back: 33830 }
-  ];
-  const res = data.map(c => {
-    const t = amt / c.buy, b = t * c.back, l = amt - b;
-    return { ...c, t, b, l, lp: amt ? l / amt * 100 : 0, ev: (c.buy / c.back - 1) * 100 };
+  ].map(c => {
+    const l = amt - (amt / c.buy) * c.back;
+    return { ...c, l, lp: amt ? l / amt * 100 : 0, ev: (c.buy / c.back - 1) * 100 };
   });
-  const j = res[0], max = Math.max(...res.map(r => r.lp), 1);
+  const j = arr[0], mx = Math.max(...arr.map(x => x.lp), 1);
   document.getElementById("loss-big").textContent = "-" + fmtHKD(j.l);
-  document.getElementById("loss-sub").textContent = `即蝕 ${pct(j.lp)} · 金價要升 ${pct(j.ev)} 先打和`;
-  res.forEach(r => {
+  document.getElementById("loss-sub").textContent = `即蝕 ${pct(j.lp)} · 要升 ${pct(j.ev)} 先打和`;
+  arr.forEach(r => {
     document.getElementById(`b-${r.id}-txt`).textContent = `-${fmtHKD(r.l)} (${pct(r.lp)})`;
-    document.getElementById(`b-${r.id}`).style.width = Math.max(2, r.lp / max * 100) + "%";
-    document.getElementById(`b-${r.id}-meta`).textContent = `買到約 ${r.t.toFixed(2)} 兩 · 即賣收返約 ${fmtHKD(r.b)}`;
+    document.getElementById(`b-${r.id}`).style.width = Math.max(2, r.lp / mx * 100) + "%";
   });
-  document.getElementById("wa-loss").href = `https://wa.me/${PRICE_DATA.wa_number}?text=` + encodeURIComponent(`你好（ref=loss），我喺明金誌用 ${fmtHKD(amt)} 計過飾金即賣差價，想問今日最高回收實價。`);
-  return { amt, res };
+  return { amt, arr };
 }
 document.getElementById("loss-amt").addEventListener("input", calcLoss);
-document.getElementById("btn-copy-loss").addEventListener("click", function () {
-  const { amt, res } = calcLoss(), j = res[0], b = res[1], p = res[2];
-  navigator.clipboard?.writeText(`【明金誌｜買金即蝕試算】\n用 ${fmtHKD(amt)} 買飾金，出門口即蝕 -${fmtHKD(j.l)}（${pct(j.lp)}），要升 ${pct(j.ev)} 先打和。\n銀行金條蝕 ${fmtHKD(b.l)}（${pct(b.lp)}）；紙黃金蝕 ${fmtHKD(p.l)}（${pct(p.lp)}）。`);
-  flashCopy(this, "已複製 ✓");
-});
-document.getElementById("btn-img").addEventListener("click", function () {
-  const { amt, res } = calcLoss(), j = res[0], max = Math.max(...res.map(r => r.lp), 1);
+
+document.getElementById("btn-img").addEventListener("click", () => {
+  const { amt, arr } = calcLoss(), j = arr[0], mx = Math.max(...arr.map(x => x.lp), 1);
   const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1350; const x = cv.getContext("2d");
   x.fillStyle = "#0B1626"; x.fillRect(0, 0, 1080, 1350);
   x.strokeStyle = "#9E7E3E"; x.lineWidth = 2; x.strokeRect(44, 44, 992, 1262);
-  x.fillStyle = "#D4BA82"; x.font = '600 26px "Noto Sans TC",sans-serif'; x.fillText(`明金誌 MING GOLD  ·  ${PRICE_DATA.updated_at}`, 88, 120);
+  x.fillStyle = "#D4BA82"; x.font = '600 26px "Noto Sans TC",sans-serif'; x.fillText(`明金誌 MING GOLD · ${DATA.updated_at}`, 88, 120);
   x.fillStyle = "#fff"; x.font = '400 44px "Noto Serif TC",serif'; x.fillText("買 " + fmtHKD(amt) + " 飾金，", 88, 260); x.fillText("出門口即蝕", 88, 330);
-  x.fillStyle = "#F29B96"; x.font = '700 144px "Noto Serif TC",serif'; x.fillText("-" + fmtHKD(j.l), 88, 500);
-  x.fillStyle = "#D4BA82"; x.font = '400 38px "Noto Sans TC",sans-serif'; x.fillText(`即蝕 ${pct(j.lp)} · 打和要升 ${pct(j.ev)}`, 88, 576);
+  x.fillStyle = "#F29B96"; x.font = '700 140px "Noto Serif TC",serif'; x.fillText("-" + fmtHKD(j.l), 88, 500);
+  x.fillStyle = "#D4BA82"; x.font = '400 36px "Noto Sans TC",sans-serif'; x.fillText(`即蝕 ${pct(j.lp)} · 打和要升 ${pct(j.ev)}`, 88, 574);
   let y = 740;
-  res.forEach((r, i) => {
+  arr.forEach((r, i) => {
     x.fillStyle = "#fff"; x.font = '400 36px "Noto Serif TC",serif'; x.fillText(r.name, 88, y);
     x.textAlign = "right"; x.fillStyle = i === 0 ? "#F29B96" : "#D4BA82"; x.fillText("-" + pct(r.lp), 992, y); x.textAlign = "left";
     x.fillStyle = "rgba(255,255,255,.12)"; x.fillRect(88, y + 24, 904, 8);
-    x.fillStyle = i === 0 ? "#F29B96" : "#9E7E3E"; x.fillRect(88, y + 24, Math.max(12, 904 * r.lp / max), 8);
-    y += 160;
+    x.fillStyle = i === 0 ? "#F29B96" : "#9E7E3E"; x.fillRect(88, y + 24, Math.max(12, 904 * r.lp / mx), 8);
+    y += 155;
   });
   const a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = "ming-gold-loss.png"; a.click();
-  flashCopy(this, "已下載 ✓");
 });
+
 function calcWed() {
-  let tot = 0, chain = 0, small = 0, back = 0;
+  let chain = 0, small = 0, back = 0;
   document.querySelectorAll(".wed-item").forEach(tr => {
-    const btn = tr.querySelector(".tog"), on = btn.getAttribute("aria-pressed") === "true";
+    const on = tr.querySelector(".tog").getAttribute("aria-pressed") === "true";
     tr.classList.toggle("off", !on);
     if (!on) return;
     const w = parseFloat(tr.querySelector(".ww").value) || 0, u = tr.querySelector(".wu").value, f = parseFloat(tr.querySelector(".wf").value) || 0;
     const t = u === "mace" ? w / 10 : (u === "gram" ? w / TAEL : w);
-    tot += t; chain += t * PRICE_DATA.jewel_best_buy * 1.02 + f; small += t * PRICE_DATA.jewel_best_buy + f; back += t * PRICE_DATA.jewel_best_back;
+    chain += t * DATA.jewel_best_buy * 1.02 + f;
+    small += t * DATA.jewel_best_buy + f;
+    back += t * DATA.jewel_best_back;
   });
-  document.getElementById("wk-w").textContent = `總重 ${tot.toFixed(2)} 兩 (${(tot * TAEL).toFixed(1)} 克)`;
   document.getElementById("wk-chain").textContent = fmtHKD(chain);
   document.getElementById("wk-small").textContent = fmtHKD(small);
-  document.getElementById("wk-save").textContent = `免佣可慳 ${fmtHKD(chain - small)}`;
   document.getElementById("wk-back").textContent = fmtHKD(back);
-  document.getElementById("wk-pct").textContent = `保值率 ${chain ? pct(back / chain * 100) : "—"}`;
-  document.getElementById("wa-wed").href = `https://wa.me/${PRICE_DATA.wa_number}?text=` + encodeURIComponent(`你好（ref=wed），我喺明金誌計過婚嫁總重約 ${tot.toFixed(2)} 兩，連鎖實付估算 ${fmtHKD(chain)}，想問免佣實價。`);
 }
 document.querySelectorAll(".wed-item .tog").forEach(b => b.addEventListener("click", () => {
-  b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
-  b.textContent = b.getAttribute("aria-pressed") === "true" ? "已揀" : "未揀"; calcWed();
+  const on = b.getAttribute("aria-pressed") !== "true";
+  b.setAttribute("aria-pressed", on ? "true" : "false");
+  b.textContent = on ? "已揀" : "未揀"; calcWed();
 }));
 document.querySelectorAll(".wed-item input,.wed-item select").forEach(el => el.addEventListener("input", calcWed));
-document.getElementById("btn-copy-wed").addEventListener("click", function () {
-  calcWed();
-  navigator.clipboard?.writeText(`【明金誌｜婚嫁金飾試算】\n連鎖實付：${document.getElementById("wk-chain").textContent} · 免佣：${document.getElementById("wk-small").textContent}`);
-  flashCopy(this, "已複製 ✓");
-});
-function initAll() {
-  document.getElementById("header-wa").href = `https://wa.me/${PRICE_DATA.wa_number}?text=ref%3Dheader_partner`;
-  document.getElementById("partner-wa").href = `https://wa.me/${PRICE_DATA.wa_number}?text=ref%3Dpartner_slot`;
-  document.getElementById("wa-deal").href = `https://wa.me/${PRICE_DATA.wa_number}?text=ref%3Ddeals`;
-  renderRibbon(); renderKPIs(); renderTable(); calcDeal(); calcLoss(); calcWed();
-}
-initAll();
+
+renderAll();
+fetch("./deals.json").then(r => r.ok ? r.json() : FALLBACK_DEALS).then(d => { if (Array.isArray(d)) { DEALS = d; renderAll(); } }).catch(() => {});
 </script>
 </body>
 </html>
