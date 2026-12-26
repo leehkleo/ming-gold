@@ -1,0 +1,18 @@
+{
+  "updated_at": "2026-12-26 10:00 HKT",
+  "date_label": "2026年12月26日",
+  "spot_hkd_tael": 34305,
+  "hkd_to_rmb": 0.8534,
+  "jewel_best_buy": 41470,
+  "jewel_best_back": 33330,
+  "wa_number": "85200000000",
+  "rows": [
+    { "cat": "paper", "name": "恒生銀行", "tag": "最平", "sub": "紙黃金 · 電子結單，不可提貨", "buy": 34104, "back": 33830, "spreadText": "0.80%", "action": "loss" },
+    { "cat": "bar", "name": "上海商業銀行", "tag": "回收最高", "sub": "實金條 · 1兩／5兩裝", "buy": 35140, "back": 34540, "spreadText": "1.71%", "action": "loss" },
+    { "cat": "bar", "name": "恒生銀行", "tag": "", "sub": "實金條 · 5兩裝每兩計，須預約", "buy": 34790, "back": 34190, "spreadText": "1.72%", "action": "loss" },
+    { "cat": "bar", "name": "景福珠寶", "tag": "", "sub": "999.9 實金條 · 免手工費", "buy": 36855, "back": 33295, "spreadText": "9.66%", "action": "loss" },
+    { "cat": "grain", "name": "福泰珠寶", "tag": "", "sub": "999.9 金粒 · 免手工費", "buy": 36681, "back": 33087, "spreadText": "9.80%", "action": "loss" },
+    { "cat": "jewel", "name": "全場飾金最優樣本", "tag": "跨舖最優", "sub": "gpricehk 10間樣本", "buy": 41470, "back": 33330, "spreadText": "19.63%＋費用", "action": "loss" },
+    { "cat": "jewel", "name": "福泰珠寶", "tag": "", "sub": "足金飾金 · 另加 2% 佣金及手工費", "buy": 41550, "back": 33050, "spreadText": "20.46%＋費用", "action": "wedding" }
+  ]
+}
