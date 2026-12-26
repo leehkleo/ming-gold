@@ -308,4 +308,239 @@ footer .copy{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;margin-
         </div>
         <div class="wed-summary">
           <div><div class="w-k">連鎖實付（連 2% 佣金＋手工）</div><div class="w-v" id="wk-chain">—</div><div class="m-sub" id="wk-w">總重 —</div></div>
-          <div><div class="w-k">細舖免佣情境</div><d
+          <div><div class="w-k">細舖免佣情境</div>
+                      <div><div class="w-k">細舖免佣情境</div><div class="w-v" id="wk-small">—</div><div class="m-sub" id="wk-save">可慳 —</div></div>
+          <div><div class="w-k">按今日回收價套現</div><div class="w-v" id="wk-back">—</div><div class="m-sub" id="wk-pct">保值率 —</div></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="btn-copy-wed" type="button">複製分享連結及清單</button>
+        <a class="btn outline" id="wa-wed" href="https://wa.me/85200000000?text=ref%3Dwed">WhatsApp 問婚嫁報價</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partner Slot -->
+  <div class="partner">
+    <div>
+      <span class="kicker">Partner Merchant · 免費試用位</span>
+      <h3>［合作金舖名稱］</h3>
+      <p>提供今日買入、免佣飾金及回收實收報價。格完價一撳 WhatsApp 查詢現貨，排名按差價，贊助不可買排名。</p>
+    </div>
+    <a class="btn" id="partner-wa" href="https://wa.me/85200000000?text=ref%3Dpartner_slot">WhatsApp 查詢</a>
+  </div>
+
+  <!-- Editorial Guides -->
+  <section class="guides">
+    <div>
+      <h3>放金 5 步防伏</h3>
+      <p>出門前磅重影相留底；入舖先問實收尾數、扣唔扣火耗（非同店通常約 4–10%）、有冇其他收費；格三間先決定。</p>
+    </div>
+    <div>
+      <h3>單位換算</h3>
+      <p>香港 1 兩 = 10 錢 = 37.429 克；內地 1 兩 = 50 克。跨店或中港格價時，統一撳上面轉做「每克」最穩陣。</p>
+    </div>
+    <div>
+      <h3>內地客過關須知</h3>
+      <p>個人物品免稅額人民幣 12,000 元；攜帶黃金逾 50 克須主動向海關申報；投資金條不享免稅額。</p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>免責聲明：本頁價格為公開報價快照（來源：gpricehk、hkgoldindex 及各銀行／金行公開牌價），並非即時報價。實際買入價、回收價、佣金、手工費及火耗以店舖當日公佈為準。RMB 折算僅作參考。</p>
+    <p class="copy">© 2026 明金誌 MING GOLD · 香港金價實收比較</p>
+  </div>
+</footer>
+
+<script>
+const FALLBACK_DATA = {
+  updated_at: "2026-12-26 10:00 HKT",
+  date_label: "2026年12月26日",
+  spot_hkd_tael: 34305,
+  hkd_to_rmb: 0.8534,
+  jewel_best_buy: 41470,
+  jewel_best_back: 33330,
+  wa_number: "85200000000",
+  rows: [
+    { cat:"paper", name:"恒生銀行", tag:"最平", sub:"紙黃金 · 電子結單，不可提貨", buy:34104, back:33830, spreadText:"0.80%", action:"loss" },
+    { cat:"bar", name:"上海商業銀行", tag:"回收最高", sub:"實金條 · 1兩／5兩裝", buy:35140, back:34540, spreadText:"1.71%", action:"loss" },
+    { cat:"bar", name:"恒生銀行", tag:"", sub:"實金條 · 5兩裝每兩計，須預約", buy:34790, back:34190, spreadText:"1.72%", action:"loss" },
+    { cat:"bar", name:"景福珠寶", tag:"", sub:"999.9 實金條 · 免手工費", buy:36855, back:33295, spreadText:"9.66%", action:"loss" },
+    { cat:"grain", name:"福泰珠寶", tag:"", sub:"999.9 金粒 · 免手工費", buy:36681, back:33087, spreadText:"9.80%", action:"loss" },
+    { cat:"jewel", name:"全場飾金最優樣本", tag:"跨舖最優", sub:"gpricehk 10間樣本", buy:41470, back:33330, spreadText:"19.63%＋費用", action:"loss" },
+    { cat:"jewel", name:"福泰珠寶", tag:"", sub:"足金飾金 · 另加 2% 佣金及手工費", buy:41550, back:33050, spreadText:"20.46%＋費用", action:"wedding" }
+  ]
+};
+
+let PRICE_DATA = FALLBACK_DATA;
+const TAEL = 37.429;
+let currentUnit = "hkd_tael";
+let currentFilter = "all";
+
+const fmtHKD = n => isFinite(n) ? "HK$" + Math.round(n).toLocaleString("en-HK") : "—";
+const pct = n => isFinite(n) ? n.toFixed(1) + "%" : "—";
+
+function formatPrice(hkdPerTael) {
+  if (currentUnit === "hkd_gram") return Math.round(hkdPerTael / TAEL).toLocaleString("en-HK");
+  if (currentUnit === "rmb_gram") return Math.round((hkdPerTael / TAEL) * PRICE_DATA.hkd_to_rmb).toLocaleString("en-HK");
+  return Math.round(hkdPerTael).toLocaleString("en-HK");
+}
+function unitLabel() {
+  if (currentUnit === "hkd_gram") return "HK$/克";
+  if (currentUnit === "rmb_gram") return "RMB/克";
+  return "HK$/兩";
+}
+function renderRibbon() {
+  document.getElementById("ribbon-text").innerHTML =
+    `平價 <b>${fmtHKD(PRICE_DATA.spot_hkd_tael)}</b>/兩 · 飾金買入最平 <b>${fmtHKD(PRICE_DATA.jewel_best_buy)}</b> · 最高回收 <b>${fmtHKD(PRICE_DATA.jewel_best_back)}</b> · ${PRICE_DATA.updated_at}`;
+}
+function renderKPIs() {
+  const ul = unitLabel();
+  document.getElementById("kpi-spot").innerHTML = `${formatPrice(PRICE_DATA.spot_hkd_tael)}<small>${ul}</small>`;
+  document.getElementById("kpi-spot-sub").textContent = currentUnit === "hkd_tael"
+    ? `約 HK$${(PRICE_DATA.spot_hkd_tael / TAEL).toFixed(1)} / 克`
+    : `參考匯率 1 HKD ≈ ${PRICE_DATA.hkd_to_rmb} RMB`;
+  document.getElementById("kpi-jbuy").innerHTML = `${formatPrice(PRICE_DATA.jewel_best_buy)}<small>${ul}</small>`;
+  document.getElementById("kpi-jback").innerHTML = `${formatPrice(PRICE_DATA.jewel_best_back)}<small>${ul}</small>`;
+  document.getElementById("th-buy").textContent = `買入價 (${ul})`;
+  document.getElementById("th-back").textContent = `回收價 (${ul})`;
+}
+function renderTable() {
+  const body = document.getElementById("cmp-body");
+  body.innerHTML = "";
+  PRICE_DATA.rows.forEach(r => {
+    if (currentFilter !== "all" && r.cat !== currentFilter) return;
+    const diff = r.buy - r.back;
+    const isGood = (diff / r.buy) < 0.05;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><span class="m-name">${r.name}</span>${r.tag ? `<span class="m-tag">${r.tag}</span>` : ""}<span class="m-sub">${r.sub}</span></td>
+      <td class="price-num">${formatPrice(r.buy)}</td>
+      <td class="price-num">${formatPrice(r.back)}</td>
+      <td class="${isGood ? "good" : "bad"}">${formatPrice(diff)}<span class="pct">${r.spreadText}</span></td>
+      <td><button class="t-link" onclick="goTab('${r.action}-view')">${r.action === "wedding" ? "婚嫁試算" : "試算即蝕"}</button></td>
+    `;
+    body.appendChild(tr);
+  });
+}
+function goTab(id) {
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id ? "true" : "false"));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === id));
+}
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => goTab(b.dataset.tab)));
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", "false"));
+  c.setAttribute("aria-pressed", "true");
+  currentFilter = c.dataset.filter;
+  renderTable();
+}));
+document.querySelectorAll(".u-btn").forEach(u => u.addEventListener("click", () => {
+  document.querySelectorAll(".u-btn").forEach(x => x.setAttribute("aria-pressed", "false"));
+  u.setAttribute("aria-pressed", "true");
+  currentUnit = u.dataset.unit;
+  renderKPIs();
+  renderTable();
+}));
+function flashCopy(btn, okText) {
+  const orig = btn.textContent;
+  btn.textContent = okText;
+  setTimeout(() => { btn.textContent = orig; }, 1800);
+}
+function calcLoss() {
+  const amt = parseFloat(document.getElementById("loss-amt").value) || 0;
+  const data = [
+    { id: "j", name: "金舖飾金", buy: PRICE_DATA.jewel_best_buy * 1.02, back: PRICE_DATA.jewel_best_back },
+    { id: "b", name: "銀行金條", buy: 34790, back: 34190 },
+    { id: "p", name: "紙黃金", buy: 34104, back: 33830 }
+  ];
+  const res = data.map(c => {
+    const t = amt / c.buy, b = t * c.back, l = amt - b;
+    return { ...c, t, b, l, lp: amt ? l / amt * 100 : 0, ev: (c.buy / c.back - 1) * 100 };
+  });
+  const j = res[0], max = Math.max(...res.map(r => r.lp), 1);
+  if (amt === 50000) {
+    document.getElementById("hero-loss-val").textContent = "-" + fmtHKD(j.l);
+    document.getElementById("hero-loss-pct").textContent = pct(j.lp);
+  }
+  document.getElementById("loss-big").textContent = "-" + fmtHKD(j.l);
+  document.getElementById("loss-sub").textContent = `即蝕 ${pct(j.lp)} · 金價要升 ${pct(j.ev)} 先打和`;
+  res.forEach(r => {
+    document.getElementById(`b-${r.id}-txt`).textContent = `-${fmtHKD(r.l)} (${pct(r.lp)})`;
+    document.getElementById(`b-${r.id}`).style.width = Math.max(2, r.lp / max * 100) + "%";
+    document.getElementById(`b-${r.id}-meta`).textContent = `買到約 ${r.t.toFixed(2)} 兩 · 即賣收返約 ${fmtHKD(r.b)}`;
+  });
+  document.getElementById("wa-loss").href = `https://wa.me/${PRICE_DATA.wa_number}?text=` + encodeURIComponent(`你好（ref=loss），我喺明金誌用 ${fmtHKD(amt)} 計過飾金即賣約蝕 ${fmtHKD(j.l)}（${pct(j.lp)}），想問今日實價。`);
+  return { amt, res };
+}
+document.getElementById("loss-amt").addEventListener("input", calcLoss);
+document.getElementById("btn-copy-loss").addEventListener("click", function () {
+  const { amt, res } = calcLoss(), j = res[0], b = res[1], p = res[2];
+  navigator.clipboard?.writeText(`【明金誌｜買金即蝕試算】\n用 ${fmtHKD(amt)} 買飾金，出門口即蝕 -${fmtHKD(j.l)}（${pct(j.lp)}），要升 ${pct(j.ev)} 先打和。\n銀行金條蝕 ${fmtHKD(b.l)}（${pct(b.lp)}）；紙黃金蝕 ${fmtHKD(p.l)}（${pct(p.lp)}）。`);
+  flashCopy(this, "已複製 ✓");
+});
+document.getElementById("btn-img").addEventListener("click", function () {
+  const { amt, res } = calcLoss(), j = res[0], max = Math.max(...res.map(r => r.lp), 1);
+  const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1350; const x = cv.getContext("2d");
+  x.fillStyle = "#0B1626"; x.fillRect(0, 0, 1080, 1350);
+  x.strokeStyle = "#9E7E3E"; x.lineWidth = 2; x.strokeRect(44, 44, 992, 1262);
+  x.fillStyle = "#D4BA82"; x.font = '600 26px "Noto Sans TC",sans-serif'; x.fillText(`明金誌 MING GOLD  ·  ${PRICE_DATA.updated_at}`, 88, 120);
+  x.fillStyle = "#fff"; x.font = '400 44px "Noto Serif TC",serif'; x.fillText("買 " + fmtHKD(amt) + " 飾金，", 88, 260); x.fillText("出門口即蝕", 88, 330);
+  x.fillStyle = "#F29B96"; x.font = '700 144px "Noto Serif TC",serif'; x.fillText("-" + fmtHKD(j.l), 88, 500);
+  x.fillStyle = "#D4BA82"; x.font = '400 38px "Noto Sans TC",sans-serif'; x.fillText(`即蝕 ${pct(j.lp)} · 打和要升 ${pct(j.ev)}`, 88, 576);
+  let y = 740;
+  res.forEach((r, i) => {
+    x.fillStyle = "#fff"; x.font = '400 36px "Noto Serif TC",serif'; x.fillText(r.name, 88, y);
+    x.textAlign = "right"; x.fillStyle = i === 0 ? "#F29B96" : "#D4BA82"; x.fillText("-" + pct(r.lp), 992, y); x.textAlign = "left";
+    x.fillStyle = "rgba(255,255,255,.12)"; x.fillRect(88, y + 24, 904, 8);
+    x.fillStyle = i === 0 ? "#F29B96" : "#9E7E3E"; x.fillRect(88, y + 24, Math.max(12, 904 * r.lp / max), 8);
+    y += 160;
+  });
+  const a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = "ming-gold-loss.png"; a.click();
+  flashCopy(this, "已下載 ✓");
+});
+function calcWed() {
+  let tot = 0, chain = 0, small = 0, back = 0, p = new URLSearchParams();
+  document.querySelectorAll(".wed-item").forEach(tr => {
+    const btn = tr.querySelector(".tog"), on = btn.getAttribute("aria-pressed") === "true";
+    tr.classList.toggle("off", !on);
+    const id = tr.dataset.id, w = parseFloat(tr.querySelector(".ww").value) || 0, u = tr.querySelector(".wu").value, f = parseFloat(tr.querySelector(".wf").value) || 0;
+    p.set(id, on ? "1" : "0"); p.set(id + "_w", w); p.set(id + "_u", u); p.set(id + "_f", f);
+    if (!on) return;
+    const t = u === "mace" ? w / 10 : (u === "gram" ? w / TAEL : w);
+    tot += t; chain += t * PRICE_DATA.jewel_best_buy * 1.02 + f; small += t * PRICE_DATA.jewel_best_buy + f; back += t * PRICE_DATA.jewel_best_back;
+  });
+  document.getElementById("wk-w").textContent = `總重 ${tot.toFixed(2)} 兩 (${(tot * TAEL).toFixed(1)} 克)`;
+  document.getElementById("wk-chain").textContent = fmtHKD(chain);
+  document.getElementById("wk-small").textContent = fmtHKD(small);
+  document.getElementById("wk-save").textContent = `免佣可慳 ${fmtHKD(chain - small)}`;
+  document.getElementById("wk-back").textContent = fmtHKD(back);
+  document.getElementById("wk-pct").textContent = `保值率 ${chain ? pct(back / chain * 100) : "—"}`;
+  document.getElementById("wa-wed").href = `https://wa.me/${PRICE_DATA.wa_number}?text=` + encodeURIComponent(`你好（ref=wed），我喺明金誌計過婚嫁總重約 ${tot.toFixed(2)} 兩，連鎖實付估算 ${fmtHKD(chain)}，想問免佣實價。`);
+  return p.toString();
+}
+document.querySelectorAll(".wed-item .tog").forEach(b => b.addEventListener("click", () => {
+  b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+  b.textContent = b.getAttribute("aria-pressed") === "true" ? "已揀" : "未揀"; calcWed();
+}));
+document.querySelectorAll(".wed-item input,.wed-item select").forEach(el => el.addEventListener("input", calcWed));
+document.getElementById("btn-copy-wed").addEventListener("click", function () {
+  const qs = calcWed();
+  navigator.clipboard?.writeText(`【明金誌｜婚嫁金飾試算】\n連鎖實付：${document.getElementById("wk-chain").textContent} · 免佣：${document.getElementById("wk-small").textContent}\n連結參數：?${qs}`);
+  flashCopy(this, "已複製 ✓");
+});
+function initAll() {
+  document.getElementById("header-wa").href = `https://wa.me/${PRICE_DATA.wa_number}?text=ref%3Dheader_partner`;
+  document.getElementById("partner-wa").href = `https://wa.me/${PRICE_DATA.wa_number}?text=ref%3Dpartner_slot`;
+  renderRibbon(); renderKPIs(); renderTable(); calcLoss(); calcWed();
+}
+initAll();
+fetch("./prices.json")
+  .then(r => r.ok ? r.json() : FALLBACK_DATA)
+  .then(d => { PRICE_DATA = d; initAll(); })
+  .catch(() => {});
+</script>
+</body>
+</html>
+
